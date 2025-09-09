@@ -1,0 +1,26 @@
+{
+  "classes": [
+    "bed",
+    "cat",
+    "dog",
+    "four",
+    "happy",
+    "marvin",
+    "no",
+    "stop",
+    "two",
+    "yes"
+  ],
+  "dnf": {
+    "bed": [],
+    "cat": [],
+    "dog": [],
+    "four": [],
+    "happy": [],
+    "marvin": [],
+    "no": [],
+    "stop": [],
+    "two": [],
+    "yes": []
+  }
+}

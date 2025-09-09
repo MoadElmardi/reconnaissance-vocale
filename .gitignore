@@ -1,0 +1,13 @@
+# Rust
+/target
+
+# Python
+/scripts/.env
+
+# Project data/outputs
+/data
+/resultats
+/scripts/out
+/scripts/out10
+
+.git.bak

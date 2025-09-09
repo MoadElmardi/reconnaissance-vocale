@@ -1,0 +1,10 @@
+[package]
+name = "reconnaissance"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tfhe = { version = "~1.3.2", features = ["integer", "boolean"] }
+csv = "1.3.1"
+serde_json = "1.0.142"
+anyhow = "1.0.98"

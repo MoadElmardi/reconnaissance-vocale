@@ -1,0 +1,8 @@
+{
+  "classes": ["yes", "no", "stop"],
+  "dnf": {
+    "yes":  [ [[5, true], [10, false]], [[23, true]] ],
+    "no":   [ [[7, true], [15, true]] ],
+    "stop": [ [[30, false], [40, true]] ]
+  }
+}
