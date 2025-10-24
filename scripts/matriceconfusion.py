@@ -5,13 +5,20 @@ import numpy as np
 # rows = true labels (yes, no, stop)
 # cols = predicted labels (yes, no, stop, unknown)
 cm = np.array([
-    [761, 24, 1, 3],
-    [288, 474, 8, 5],
-    [189, 270, 344, 6]
+    [741, 57, 52, 7, 0, 14, 16, 0, 16, 0, 0],
+    [32, 694, 40, 11, 0, 11, 12, 4, 3, 0, 0],
+    [5, 27, 695, 16, 0, 43, 27, 2, 11, 0, 0],
+    [95, 47, 84, 573, 0, 47, 80, 2, 18, 0, 0],
+    [11, 20, 48, 3, 0, 5, 59, 0, 4, 0, 0],
+    [76, 21, 27, 33, 0, 322, 32, 1, 8, 0, 0],
+    [49, 37, 55, 69, 0, 81, 376, 2, 20, 0, 0],
+    [93, 26, 17, 73, 0, 53, 63, 345, 5, 0, 0],
+    [4, 62, 87, 70, 0, 55, 5, 2, 91, 0, 0],
+    [91, 59, 24, 95, 0, 6, 8, 53, 46, 0, 0],
 ])
 
-true_labels = ["yes", "no", "stop"]
-pred_labels = ["yes", "no", "stop", "unknown"]
+true_labels = ["yes", "no", "stop", "bed", "happy", "cat", "dog", "two", "four", "marvin"]
+pred_labels = ["yes", "no", "stop", "bed", "happy", "cat", "dog", "two", "four", "marvin", "unknown"]
 
 fig, ax = plt.subplots(figsize=(7, 5))
 im = ax.imshow(cm, cmap="Blues")

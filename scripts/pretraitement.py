@@ -102,13 +102,14 @@ def build_dataset(wav_paths, labels):
     return X, peak_bands, np.array(labels)
 
 # Exemple d’utilisation
-root = "./../data"  # dossier racine
+root = "./data"  # dossier racine
 classes = ["yes", "no", "stop", "bed", "happy", "cat", "dog", "two", "four", "marvin"]    # classes ciblées
 train_files, train_labels, test_files, test_labels = [], [], [], []
 
 # Remplir train/test (ici split simple 80/20 par classe)
 for cls in classes:
     files = sorted(glob.glob(os.path.join(root, cls, "*.wav")))
+    print(f"{cls}: {len(files)} fichiers trouvés")
     n = len(files); n_train = int(0.8 * n)
     train_files += files[:n_train]; train_labels += [cls]*n_train
     test_files  += files[n_train:]; test_labels  += [cls]*(n - n_train)
@@ -121,12 +122,12 @@ bits_train = [to_binary_vector(x, T, pb) for x, pb in zip(X_train, peak_train)]
 bits_test  = [to_binary_vector(x, T, pb) for x, pb in zip(X_test,  peak_test)]
 
 # Sauvegarde
-os.makedirs("out1", exist_ok=True)
-with open("out1/thresholds.json", "w") as f:
+os.makedirs("out", exist_ok=True)
+with open("out/thresholds.json", "w") as f:
     json.dump({"median_thresholds": T.tolist(), "peak_bins": 6, "n_mels": N_MELS}, f)
 
 pd.DataFrame({"label": y_train, **{f"b{i}": [int(b[i]) for b in bits_train] for i in range(len(bits_train[0]))}})\
-  .to_csv("out1/train_bits.csv", index=False)
+  .to_csv("out/train_bits.csv", index=False)
 
 pd.DataFrame({"label": y_test, **{f"b{i}": [int(b[i]) for b in bits_test] for i in range(len(bits_test[0]))}})\
-  .to_csv("out1/test_bits.csv", index=False)
+  .to_csv("out/test_bits.csv", index=False)

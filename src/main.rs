@@ -203,9 +203,9 @@ fn eval_clause(
 
 fn main() -> Result<()> {
     // 1) Charger données + règles
-    let train = load_bits_csv("scripts/out10/train_bits.csv")?;
-    let test = load_bits_csv("scripts/out10/test_bits.csv")?;
-    let rules = load_rules("regles/rules10_2.json")?;
+    let train = load_bits_csv("out/train_bits.csv")?;
+    let test = load_bits_csv("out/test_bits.csv")?;
+    let rules = load_rules("regles/rules10_v3.json")?;
 
     println!("Noms des bits : {:?}", train.bit_names);
 

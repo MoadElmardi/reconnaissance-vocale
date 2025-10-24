@@ -2,8 +2,8 @@ import pandas as pd
 import itertools
 import json
 
-TRAIN_CSV = "scripts/out10/train_bits.csv"     # adapte le chemin
-OUTPUT_RULES = "regles/rules10_3.json"
+TRAIN_CSV = "out/train_bits.csv"     # adapte le chemin
+OUTPUT_RULES = "regles/rules10_v3.json"
 
 # Hypothèse initiale : les N derniers bits sont le one-hot de la bande de pic
 ASSUME_PEAK_LAST = True
